@@ -1,87 +1,175 @@
+&#x20;\<div align="center">
 
-<div align="center">
+\<img src="[https://capsule-render.vercel.app/api?type=waving&color=0:090979,50:00D4FF,100:00FF87&height=220&section=header&text=SANGRAM%20BAL&fontSize=55&fontColor=ffffff&fontAlignY=38&desc=Software%20Developer%20%7C%20Backend%20Engineer&descAlignY=60&animation=fadeIn](https://capsule-render.vercel.app/api?type=waving\&color=0:090979,50:00D4FF,100:00FF87\&height=220\&section=header\&text=SANGRAM%20BAL\&fontSize=55\&fontColor=ffffff\&fontAlignY=38\&desc=Software%20Developer%20%7C%20Backend%20Engineer\&descAlignY=60\&animation=fadeIn)" width="100%"/>
 
-# Hi 👋, I'm Sangram Bal
+\<a href="[https://git.io/typing-svg](https://git.io/typing-svg)">
+\<img src="[https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=21&duration=2800&pause=900&color=00FF99&center=true&vCenter=true&width=750&lines=Python+%7C+FastAPI+%7C+Golang;MERN+Stack+Developer;Backend+%26+API+Architecture;Building+Scalable+Applications;Always+Learning+Something+New](https://readme-typing-svg.demolab.com?font=Fira+Code\&weight=600\&size=21\&duration=2800\&pause=900\&color=00FF99\&center=true\&vCenter=true\&width=750\&lines=Python+%7C+FastAPI+%7C+Golang;MERN+Stack+Developer;Backend+%26+API+Architecture;Building+Scalable+Applications;Always+Learning+Something+New)!" alt="Typing SVG" />
+\</a>
 
-### Software Developer | Python • MERN Stack • Golang • Backend
+\<p>
+&#x20; \<a href="[https://github.com/balsangram](https://github.com/balsangram)">
+&#x20;   \<img src="[https://komarev.com/ghpvc/?username=balsangram&label=PROFILE+VIEWS&color=00D4AA&style=for-the-badge](https://komarev.com/ghpvc/?username=balsangram\&label=PROFILE+VIEWS\&color=00D4AA\&style=for-the-badge)" />
+&#x20; \</a>
+&#x20; \<a href="[https://github.com/balsangram?tab=followers](https://github.com/balsangram?tab=followers)">
+&#x20;   \<img src="[https://img.shields.io/github/followers/balsangram?label=FOLLOWERS&style=for-the-badge&color=blue](https://img.shields.io/github/followers/balsangram?label=FOLLOWERS\&style=for-the-badge\&color=blue)" />
+&#x20; \</a>
+\</p>
 
-Building scalable applications, APIs and real-world products.
+\<a href="[https://sangram-flax.vercel.app/](https://sangram-flax.vercel.app/)">\<img src="[https://img.shields.io/badge/PORTFOLIO-00C896?style=for-the-badge&logo=vercel&logoColor=white](https://img.shields.io/badge/PORTFOLIO-00C896?style=for-the-badge\&logo=vercel\&logoColor=white)"/>\</a>
+\<a href="[https://linkedin.com/in/sangram-bal](https://linkedin.com/in/sangram-bal)">\<img src="[https://img.shields.io/badge/LINKEDIN-0077B5?style=for-the-badge&logo=linkedin&logoColor=white](https://img.shields.io/badge/LINKEDIN-0077B5?style=for-the-badge\&logo=linkedin\&logoColor=white)"/>\</a>
+\<a href="[https://github.com/balsangram](https://github.com/balsangram)">\<img src="[https://img.shields.io/badge/GITHUB-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GITHUB-181717?style=for-the-badge\&logo=github\&logoColor=white)"/>\</a>
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-Visit-blue?style=for-the-badge)](https://sangram-flax.vercel.app/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/sangram-bal)
-[![GitHub](https://img.shields.io/badge/GitHub-Follow-black?style=for-the-badge&logo=github)](https://github.com/balsangram)
-
-</div>
-
----
-
-## 🚀 About Me
-
-I'm a Software Developer with 2+ years of experience
-building scalable web applications and backend systems.
-
-- 🔭 Working on backend development and full-stack applications.
-- 🌱 Learning advanced Python, FastAPI, Golang and system design.
-- 💻 Experienced in REST APIs, authentication and database design.
-- ☁️ Exploring AWS, Azure, Docker and cloud infrastructure.
-- 🎯 Interested in scalable architecture and distributed systems.
+\</div>
 
 ---
 
-## 🛠️ Tech Stack
+## 👨‍💻 About Me
 
-### Languages
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)
+```python
+class SangramBal:
 
-### Backend
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express-black?style=for-the-badge&logo=express)
-![Gin](https://img.shields.io/badge/Gin-008ECF?style=for-the-badge)
+    def __init__(self):
+        self.name = "Sangram Bal"
+        self.role = "Software Developer"
+        self.experience = "2+ Years"
+        self.location = "Bengaluru, India"
 
-### Frontend
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react)
-![Next.js](https://img.shields.io/badge/Next.js-black?style=for-the-badge&logo=nextdotjs)
-![Tailwind](https://img.shields.io/badge/Tailwind-06B6D4?style=for-the-badge&logo=tailwindcss)
+        self.languages = [
+            "Python", "JavaScript",
+            "TypeScript", "Golang"
+        ]
 
-### Database & Cloud
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis)
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonaws)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker)
+        self.backend = [
+            "FastAPI", "Node.js",
+            "Express.js", "Gin"
+        ]
 
----
+        self.databases = [
+            "MongoDB", "PostgreSQL",
+            "MySQL", "Redis"
+        ]
 
-## 📊 GitHub Statistics
+        self.cloud = [
+            "AWS", "Azure", "Docker"
+        ]
 
-<div align="center">
+    def current_focus(self):
+        return [
+            "Backend Architecture",
+            "System Design",
+            "Scalable APIs",
+            "Cloud Technologies"
+        ]
 
-<img src="https://github-readme-stats.vercel.app/api?username=balsangram&show_icons=true&theme=tokyonight&hide_border=true" width="48%" />
+me = SangramBal()
+```
 
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=balsangram&layout=compact&theme=tokyonight&hide_border=true" width="48%" />
-
-<img src="https://streak-stats.demolab.com?user=balsangram&theme=tokyonight&hide_border=true" width="70%" />
-
-</div>
-
----
-
-## 📈 Contribution Graph
-
-<div align="center">
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=balsangram&theme=tokyo-night&hide_border=true" width="100%" />
-
-</div>
+- 🚀 Building scalable backend systems and full-stack applications.
+- ⚡ Experienced in REST APIs, authentication, and database architecture.
+- ☁️ Exploring cloud infrastructure, Docker, and deployment.
+- 🧠 Improving my knowledge of system design and distributed systems.
+- 🎯 Goal: Build products that solve real-world problems.
 
 ---
 
-## 🤝 Connect With Me
+## ⚡ Technology Arsenal
 
-- GitHub: https://github.com/balsangram
-- LinkedIn: https://linkedin.com/in/sangram-bal
-- Portfolio: https://sangram-flax.vercel.app/
+\<div align="center">
+
+### Programming Languages
+
+\<img src="[https://skillicons.dev/icons?i=python,js,ts,go,html,css&theme=dark](https://skillicons.dev/icons?i=python,js,ts,go,html,css\&theme=dark)" />
+
+### Backend Development
+
+\<img src="[https://skillicons.dev/icons?i=fastapi,nodejs,express,django&theme=dark](https://skillicons.dev/icons?i=fastapi,nodejs,express,django\&theme=dark)" />
+
+### Frontend Development
+
+\<img src="[https://skillicons.dev/icons?i=react,nextjs,redux,tailwind&theme=dark](https://skillicons.dev/icons?i=react,nextjs,redux,tailwind\&theme=dark)" />
+
+### Database & Storage
+
+\<img src="[https://skillicons.dev/icons?i=mongodb,postgres,mysql,redis,firebase&theme=dark](https://skillicons.dev/icons?i=mongodb,postgres,mysql,redis,firebase\&theme=dark)" />
+
+### Cloud & DevOps
+
+\<img src="[https://skillicons.dev/icons?i=aws,azure,docker,nginx,githubactions,git&theme=dark](https://skillicons.dev/icons?i=aws,azure,docker,nginx,githubactions,git\&theme=dark)" />
+
+### Tools & Development
+
+\<img src="[https://skillicons.dev/icons?i=vscode,postman,linux,github,figma&theme=dark](https://skillicons.dev/icons?i=vscode,postman,linux,github,figma\&theme=dark)" />
+
+\</div>
+
+---
+
+## 📊 GitHub Analytics
+
+\<div align="center">
+
+\<img width="49%" src="[https://github-readme-stats.vercel.app/api?username=balsangram&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=00FF99&icon_color=00D4FF&text_color=FFFFFF&rank_icon=github](https://github-readme-stats.vercel.app/api?username=balsangram\&show_icons=true\&theme=tokyonight\&hide_border=true\&bg_color=0D1117\&title_color=00FF99\&icon_color=00D4FF\&text_color=FFFFFF\&rank_icon=github)" />
+
+\<img width="49%" src="[https://github-readme-stats.vercel.app/api/top-langs/?username=balsangram&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=00FF99&text_color=FFFFFF](https://github-readme-stats.vercel.app/api/top-langs/?username=balsangram\&layout=compact\&theme=tokyonight\&hide_border=true\&bg_color=0D1117\&title_color=00FF99\&text_color=FFFFFF)" />
+
+\<br/>
+
+\<img width="70%" src="[https://streak-stats.demolab.com?user=balsangram&theme=tokyonight&hide_border=true&background=0D1117&ring=00FF99&fire=00D4FF&currStreakLabel=00FF99](https://streak-stats.demolab.com?user=balsangram\&theme=tokyonight\&hide_border=true\&background=0D1117\&ring=00FF99\&fire=00D4FF\&currStreakLabel=00FF99)" />
+
+\</div>
+
+---
+
+## 📈 Contribution Activity
+
+\<div align="center">
+
+\<img src="[https://github-readme-activity-graph.vercel.app/graph?username=balsangram&bg_color=0d1117&color=00ff99&line=00d4ff&point=ffffff&area=true&hide_border=true&custom_title=Sangram](https://github-readme-activity-graph.vercel.app/graph?username=balsangram\&bg_color=0d1117\&color=00ff99\&line=00d4ff\&point=ffffff\&area=true\&hide_border=true\&custom_title=Sangram)'s%20Contribution%20Graph" width="100%"/>
+
+\</div>
+
+---
+
+## 🐍 Contribution Snake
+
+\<div align="center">
+
+\<img src="[https://raw.githubusercontent.com/balsangram/balsangram/output/github-contribution-grid-snake-dark.svg](https://raw.githubusercontent.com/balsangram/balsangram/output/github-contribution-grid-snake-dark.svg)" width="100%" alt="Contribution Snake Animation"/>
+
+\</div>
+
+---
+
+## 🚀 Featured Projects
+
+\<div align="center">
+
+\<a href="[https://github.com/balsangram](https://github.com/balsangram)">
+\<img src="[https://github-readme-stats.vercel.app/api/pin/?username=balsangram&repo=YOUR_PROJECT_1&theme=tokyonight&hide_border=true](https://github-readme-stats.vercel.app/api/pin/?username=balsangram\&repo=YOUR_PROJECT_1\&theme=tokyonight\&hide_border=true)" />
+\</a>
+
+\<a href="[https://github.com/balsangram](https://github.com/balsangram)">
+\<img src="[https://github-readme-stats.vercel.app/api/pin/?username=balsangram&repo=YOUR_PROJECT_2&theme=tokyonight&hide_border=true](https://github-readme-stats.vercel.app/api/pin/?username=balsangram\&repo=YOUR_PROJECT_2\&theme=tokyonight\&hide_border=true)" />
+\</a>
+
+\</div>
+
+---
+
+## 🤝 Let's Connect
+
+\<div align="center">
+
+\<a href="[https://linkedin.com/in/sangram-bal](https://linkedin.com/in/sangram-bal)"> \<img src="[https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge\&logo=linkedin)"/> \</a>
+
+\<a href="[https://github.com/balsangram](https://github.com/balsangram)"> \<img src="[https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge\&logo=github)"/> \</a>
+
+\<a href="[https://sangram-flax.vercel.app/](https://sangram-flax.vercel.app/)"> \<img src="[https://img.shields.io/badge/Portfolio-Explore-00C896?style=for-the-badge&logo=vercel](https://img.shields.io/badge/Portfolio-Explore-00C896?style=for-the-badge\&logo=vercel)"/> \</a>
+
+\<br/>\<br/>
+
+**"First, solve the problem. Then, write the code."**
+
+\<img src="[https://capsule-render.vercel.app/api?type=waving&color=0:00FF87,50:00D4FF,100:090979&height=120&section=footer&animation=fadeIn](https://capsule-render.vercel.app/api?type=waving\&color=0:00FF87,50:00D4FF,100:090979\&height=120\&section=footer\&animation=fadeIn)" width="100%"/>
+
+\</div>
