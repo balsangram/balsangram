@@ -166,7 +166,6 @@ const classicCss = p => `
   .rule-draw { transform-box: fill-box; transform-origin: left center; animation: ruleGrow .42s cubic-bezier(.22,1,.36,1) both; animation-delay: var(--d, .03s); }
   .soft-breath { animation: softBreath 4.2s ease-in-out infinite; animation-delay: var(--d, 0s); }
   .pulse-ring { transform-box: fill-box; transform-origin: center; animation: pulseRing 2.8s ease-out infinite; animation-delay: var(--d, 0s); }
-  .rail-flow { animation: railFlow 4.6s ease-in-out infinite; }
   .pill-wave { animation: pillWave 3.8s ease-in-out infinite; animation-delay: var(--d, 0s); }
   .icon-pop { transform-box: fill-box; transform-origin: center; animation: iconPop 3.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
   .arrow-glide { transform-box: fill-box; animation: arrowGlide 2.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
@@ -176,12 +175,11 @@ const classicCss = p => `
   @keyframes softBreath { 0%,100% { opacity: .78; } 50% { opacity: 1; } }
   @keyframes pulseRing { 0% { opacity: .75; transform: scale(1); } 75%,100% { opacity: 0; transform: scale(2.3); } }
   @keyframes badgeGlow { 0%,100% { opacity: .88; } 50% { opacity: 1; stroke-width: 2; } }
-  @keyframes railFlow { 0%,100% { transform: translateY(0px); opacity: .35; } 50% { transform: translateY(var(--span, 200px)); opacity: 1; } }
   @keyframes pillWave { 0%,100% { transform: translateY(0px); opacity: .88; } 50% { transform: translateY(-2px); opacity: 1; } }
   @keyframes iconPop { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
   @keyframes arrowGlide { 0%,100% { transform: translate(0,0); opacity: .75; } 50% { transform: translate(2.5px,-2.5px); opacity: 1; } }
   @media (prefers-reduced-motion: reduce) {
-    .fade-in,.rule-draw,.soft-breath,.pulse-ring,.rail-flow,.pill-wave,.icon-pop,.arrow-glide,.badge-glow {
+    .fade-in,.rule-draw,.soft-breath,.pulse-ring,.pill-wave,.icon-pop,.arrow-glide,.badge-glow {
       animation: none !important; opacity: 1 !important; transform: none !important;
     }
   }
@@ -280,9 +278,7 @@ await card('experience', W, expH, p => {
   s += `</g>`;
 
   const lastY = expPositions[expPositions.length - 1].y;
-  const span = Math.max(40, lastY - 122);
   s += `<line x1="36" y1="122" x2="36" y2="${lastY + 4}" stroke="${p.border}" stroke-width="1.8"/>`;
-  s += `<circle cx="36" cy="122" r="3.5" fill="${p.accent}" class="rail-flow" style="--span:${span}px"/>`;
 
   expPositions.forEach(({y, lines}, i) => {
     s += `<g class="fade-in" style="--d:${(0.04 + i * 0.03).toFixed(2)}s">`;
