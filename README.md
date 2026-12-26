@@ -8,9 +8,13 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Projects"></picture>
 
-<a href="https://sangram-flax.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project0-dark.svg"><img src="profile/cards/project0-light.svg" width="49%" alt="Art of Living – Ashram Management System"></picture></a> <a href="https://sangram-flax.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project1-dark.svg"><img src="profile/cards/project1-light.svg" width="49%" alt="Meat Delivery &amp; Management System"></picture></a>
+<a href="https://sangram-flax.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project0-dark.svg"><img src="profile/cards/project0-light.svg" width="100%" alt="Art of Living – Ashram Management System"></picture></a>
 
-<a href="https://sangram-flax.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project2-dark.svg"><img src="profile/cards/project2-light.svg" width="49%" alt="Government Skating Sports Management System"></picture></a> <a href="https://sangram-flax.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project3-dark.svg"><img src="profile/cards/project3-light.svg" width="49%" alt="Multi-Vendor Delivery Platform"></picture></a>
+<a href="https://sangram-flax.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project1-dark.svg"><img src="profile/cards/project1-light.svg" width="100%" alt="Meat Delivery &amp; Management System"></picture></a>
+
+<a href="https://sangram-flax.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project2-dark.svg"><img src="profile/cards/project2-light.svg" width="100%" alt="Government Skating Sports Management System"></picture></a>
+
+<a href="https://sangram-flax.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project3-dark.svg"><img src="profile/cards/project3-light.svg" width="100%" alt="Multi-Vendor Delivery Platform"></picture></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/education-dark.svg"><img src="profile/cards/education-light.svg" width="100%" alt="Education"></picture>
 

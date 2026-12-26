@@ -6,8 +6,10 @@ const rows = [
   ['experience'],
   ['skills'],
   ['projects'],
-  ['project0', 'project1'],
-  ['project2', 'project3'],
+  ['project0'],
+  ['project1'],
+  ['project2'],
+  ['project3'],
   ['education'],
   ['link0', 'link1', 'link2', 'link3']
 ];

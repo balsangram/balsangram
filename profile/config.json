@@ -48,43 +48,55 @@
   "projects": [
     {
       "name": "Art of Living – Ashram Management System",
+      "badge": "11K+ USERS",
       "url": "https://sangram-flax.vercel.app/",
-      "summary": "Multilingual tourism & visitor platform (11K+ users)",
-      "highlights": [
-        "Configurable dynamic forms & booking workflows",
-        "Audio tours, REST APIs & Firebase push notifications"
+      "summary": "Multilingual tourism and visitor management platform serving 11K+ users",
+      "features": [
+        "Configurable dynamic forms",
+        "End-to-end booking workflows",
+        "Audio tours & REST APIs",
+        "Firebase push notifications"
       ],
-      "tags": ["REST APIs", "Dynamic Forms", "Audio Tours", "Firebase"]
+      "tags": ["Multilingual", "REST APIs", "Dynamic Forms", "Firebase FCM"]
     },
     {
       "name": "Meat Delivery & Management System",
+      "badge": "RETAIL PLATFORM",
       "url": "https://sangram-flax.vercel.app/",
-      "summary": "Fresh meat retail & delivery platform",
-      "highlights": [
-        "Inventory & multi-store management",
-        "Order tracking & payment gateway integration"
+      "summary": "Fresh meat retail and delivery platform with live order operations",
+      "features": [
+        "Inventory management",
+        "Multi-store management",
+        "Real-time order tracking",
+        "Payment gateway integration"
       ],
       "tags": ["Inventory", "Store Ops", "Order Tracking", "Payments"]
     },
     {
       "name": "Government Skating Sports Management System",
+      "badge": "SPORTS PORTAL",
       "url": "https://sangram-flax.vercel.app/",
-      "summary": "Sports competition & results portal",
-      "highlights": [
-        "Configurable sports rules & automated result calc",
-        "Automated rankings & certificate generation"
+      "summary": "Competition management platform for official skating events",
+      "features": [
+        "Configurable sports rules",
+        "Automated result calculations",
+        "Dynamic athlete rankings",
+        "Automated certificate generation"
       ],
-      "tags": ["Rules Engine", "Rankings", "Certificates"]
+      "tags": ["Rules Engine", "Result Calc", "Rankings", "Certificates"]
     },
     {
       "name": "Multi-Vendor Delivery Platform",
+      "badge": "MARKETPLACE",
       "url": "https://sangram-flax.vercel.app/",
-      "summary": "Multi-vendor e-commerce & delivery automation",
-      "highlights": [
-        "Vendor management, product listings & inventory",
-        "Order placement, payments & delivery workflows"
+      "summary": "Multi-vendor e-commerce and automated delivery platform",
+      "features": [
+        "Vendor management & onboarding",
+        "Product listings & inventory",
+        "Order placement & payments",
+        "Delivery workflow automation"
       ],
-      "tags": ["Multi-Vendor", "Catalog", "Payments", "Workflows"]
+      "tags": ["Multi-Vendor", "Catalog", "Payments", "Automation"]
     }
   ],
   "education": {
