@@ -14,6 +14,8 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/education-dark.svg"><img src="profile/cards/education-light.svg" width="100%" alt="Education"></picture>
 
-<a href="https://github.com/balsangram"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link0-dark.svg"><img src="profile/cards/link0-light.svg" width="23%" alt="GitHub"></picture></a> <a href="https://linkedin.com/in/sangram-bal"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link1-dark.svg"><img src="profile/cards/link1-light.svg" width="23%" alt="LinkedIn"></picture></a> <a href="https://sangram-flax.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link2-dark.svg"><img src="profile/cards/link2-light.svg" width="23%" alt="Portfolio"></picture></a> <a href="mailto:balsangram1@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link3-dark.svg"><img src="profile/cards/link3-light.svg" width="23%" alt="Email"></picture></a>
+<a href="https://github.com/balsangram"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link0-dark.svg"><img src="profile/cards/link0-light.svg" width="49%" alt="GitHub"></picture></a> <a href="https://linkedin.com/in/sangram-bal"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link1-dark.svg"><img src="profile/cards/link1-light.svg" width="49%" alt="LinkedIn"></picture></a>
+
+<a href="https://sangram-flax.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link2-dark.svg"><img src="profile/cards/link2-light.svg" width="49%" alt="Portfolio"></picture></a> <a href="mailto:balsangram1@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link3-dark.svg"><img src="profile/cards/link3-light.svg" width="49%" alt="Email"></picture></a>
 
 </div>
