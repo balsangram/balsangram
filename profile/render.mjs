@@ -131,8 +131,7 @@ function sectionTitle(x, y, w, title, p) {
   return (
     label(x, y, title, 19, p.accent, 'font-weight="700" letter-spacing="1.2"') +
     `<line x1="${x}" y1="${y + 12}" x2="${w - x}" y2="${y + 12}" stroke="${p.border}" stroke-width="1"/>` +
-    `<line x1="${x}" y1="${y + 12}" x2="${x + 140}" y2="${y + 12}" stroke="${p.accent}" stroke-width="2.5" class="rule-draw"/>` +
-    `<circle cx="${x + 3}" cy="${y + 12}" r="3" fill="${p.accent}" class="title-glint"/>`
+    `<line x1="${x}" y1="${y + 12}" x2="${x + 140}" y2="${y + 12}" stroke="${p.accent}" stroke-width="2.5" class="rule-draw"/>`
   );
 }
 
@@ -159,7 +158,7 @@ async function getSubsetFont(chars) {
   return {data: f, fmt: subset ? 'woff2' : 'opentype'};
 }
 
-// Smooth, attractive, classic CSS animations
+// Smooth, classic CSS animations
 const classicCss = p => `
   svg { fill: ${p.text}; }
   text { font-family: JetBrains, monospace; }
@@ -167,9 +166,6 @@ const classicCss = p => `
   .rule-draw { transform-box: fill-box; transform-origin: left center; animation: ruleGrow .42s cubic-bezier(.22,1,.36,1) both; animation-delay: var(--d, .03s); }
   .soft-breath { animation: softBreath 4.2s ease-in-out infinite; animation-delay: var(--d, 0s); }
   .pulse-ring { transform-box: fill-box; transform-origin: center; animation: pulseRing 2.8s ease-out infinite; animation-delay: var(--d, 0s); }
-  .beam-wide { animation: beamWide 4.8s ease-in-out infinite; }
-  .beam-half { animation: beamHalf 4.2s ease-in-out infinite; animation-delay: var(--d, 0s); }
-  .title-glint { animation: titleGlint 3.6s ease-in-out infinite; }
   .rail-flow { animation: railFlow 4.6s ease-in-out infinite; }
   .pill-wave { animation: pillWave 3.8s ease-in-out infinite; animation-delay: var(--d, 0s); }
   .icon-pop { transform-box: fill-box; transform-origin: center; animation: iconPop 3.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
@@ -180,15 +176,12 @@ const classicCss = p => `
   @keyframes softBreath { 0%,100% { opacity: .78; } 50% { opacity: 1; } }
   @keyframes pulseRing { 0% { opacity: .75; transform: scale(1); } 75%,100% { opacity: 0; transform: scale(2.3); } }
   @keyframes badgeGlow { 0%,100% { opacity: .88; } 50% { opacity: 1; stroke-width: 2; } }
-  @keyframes beamWide { 0%,100% { transform: translateX(0px); opacity: .35; } 50% { transform: translateX(710px); opacity: .95; } }
-  @keyframes beamHalf { 0%,100% { transform: translateX(0px); opacity: .35; } 50% { transform: translateX(300px); opacity: .95; } }
-  @keyframes titleGlint { 0%,100% { transform: translateX(0px); opacity: .4; } 50% { transform: translateX(134px); opacity: 1; } }
   @keyframes railFlow { 0%,100% { transform: translateY(0px); opacity: .35; } 50% { transform: translateY(var(--span, 200px)); opacity: 1; } }
   @keyframes pillWave { 0%,100% { transform: translateY(0px); opacity: .88; } 50% { transform: translateY(-2px); opacity: 1; } }
   @keyframes iconPop { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
   @keyframes arrowGlide { 0%,100% { transform: translate(0,0); opacity: .75; } 50% { transform: translate(2.5px,-2.5px); opacity: 1; } }
   @media (prefers-reduced-motion: reduce) {
-    .fade-in,.rule-draw,.soft-breath,.pulse-ring,.beam-wide,.beam-half,.title-glint,.rail-flow,.pill-wave,.icon-pop,.arrow-glide,.badge-glow {
+    .fade-in,.rule-draw,.soft-breath,.pulse-ring,.rail-flow,.pill-wave,.icon-pop,.arrow-glide,.badge-glow {
       animation: none !important; opacity: 1 !important; transform: none !important;
     }
   }
@@ -223,16 +216,14 @@ async function card(name, w, h, fn, alt, href) {
 await rm('profile/cards', {recursive: true, force: true});
 await mkdir('profile/cards', {recursive: true});
 
-// Base width 900px matches GitHub's README width (~860-896px) at ~1:1 scale so 17-18px renders true-to-size!
+// Base width 900px matches GitHub's README width (~860-896px) at ~1:1 scale
 const W = 900;
-const HALF_W = 440;
 
 // 1. HEADER & SUMMARY
 const summaryLines = wrapLines(c.summary, 74, 7);
 const headerH = 216 + summaryLines.length * 28 + 22;
 await card('header', W, headerH, p => {
-  let s = `<rect x="20" y="1" width="${W - 40}" height="2.5" rx="1.5" fill="${p.border}"/>`;
-  s += `<rect x="20" y="1" width="150" height="3" rx="1.5" fill="${p.accent}" class="beam-wide"/>`;
+  let s = `<rect x="1" y="1" width="${W - 2}" height="3" rx="2" fill="${p.accent}" opacity="0.85"/>`;
 
   // Avatar / Classic Monogram
   s += `<rect x="28" y="28" width="96" height="96" rx="16" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="1.5" class="soft-breath"/>`;
@@ -390,53 +381,51 @@ await card('skills', W, skillsH, p => {
 // 4. PROJECTS HEADER
 await card('projects', W, 68, p => sectionTitle(28, 42, W, 'PROJECTS', p), 'Projects');
 
-// 5. PROJECT CARDS (1 full-width 900px card per row with Main Features & animated highlight badge)
-const PROJ_H = 244;
+// 5. PROJECT CARDS (1 full-width 900px card per row matching standard font scale)
+const PROJ_H = 214;
 for (let i = 0; i < 4; i++) {
   const a = c.projects[i];
   const badgeText = a.badge ?? 'PROJECT';
-  const badgeW = Math.ceil(badgeText.length * 8.4 + 40);
+  const badgeW = Math.ceil(badgeText.length * 7.8 + 38);
   const badgeX = W - 28 - badgeW;
 
   await card('project' + i, W, PROJ_H, p => {
-    let s = `<rect x="20" y="1" width="${W - 40}" height="2.5" rx="1.5" fill="${p.border}"/>`;
-    s += `<rect x="20" y="1" width="150" height="3" rx="1.5" fill="${p.accent}" class="beam-wide" style="animation-delay:${(i * 0.7).toFixed(2)}s"/>`;
-    s += `<g class="fade-in" style="--d:${(0.03 + i * 0.03).toFixed(2)}s">`;
+    let s = `<g class="fade-in" style="--d:${(0.03 + i * 0.03).toFixed(2)}s">`;
 
     // Title + Pulsing Status Dot
-    s += `<circle cx="34" cy="36" r="4.5" fill="${p.accent}" class="soft-breath" style="--d:${i * 0.5}s"/>`;
-    s += `<circle cx="34" cy="36" r="4.5" fill="none" stroke="${p.accent}" stroke-width="1.3" class="pulse-ring" style="--d:${i * 0.5}s"/>`;
-    s += label(50, 42, a.name, 20, p.accent, 'font-weight="700"');
+    s += `<circle cx="34" cy="31" r="4" fill="${p.accent}" class="soft-breath" style="--d:${i * 0.5}s"/>`;
+    s += `<circle cx="34" cy="31" r="4" fill="none" stroke="${p.accent}" stroke-width="1.2" class="pulse-ring" style="--d:${i * 0.5}s"/>`;
+    s += label(48, 37, a.name, 17, p.accent, 'font-weight="700"');
 
     // Animated Highlight Badge (e.g. 11K+ USERS)
-    s += `<rect x="${badgeX}" y="20" width="${badgeW}" height="32" rx="16" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="1.2" class="badge-glow" style="--d:${i * 0.4}s"/>`;
-    s += `<circle cx="${badgeX + 16}" cy="36" r="3.5" fill="${p.accent}" class="soft-breath"/>`;
-    s += `<circle cx="${badgeX + 16}" cy="36" r="3.5" fill="none" stroke="${p.accent}" stroke-width="1.2" class="pulse-ring"/>`;
-    s += label(badgeX + 27, 41, badgeText, 13.5, p.accent, 'font-weight="700" letter-spacing="0.6"');
+    s += `<rect x="${badgeX}" y="17" width="${badgeW}" height="28" rx="14" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="1.2" class="badge-glow" style="--d:${i * 0.4}s"/>`;
+    s += `<circle cx="${badgeX + 15}" cy="31" r="3" fill="${p.accent}" class="soft-breath"/>`;
+    s += `<circle cx="${badgeX + 15}" cy="31" r="3" fill="none" stroke="${p.accent}" stroke-width="1.2" class="pulse-ring"/>`;
+    s += label(badgeX + 25, 36, badgeText, 12.5, p.accent, 'font-weight="700" letter-spacing="0.5"');
 
     // Subtitle
-    s += label(28, 70, a.summary ?? '', 16, p.muted);
+    s += label(28, 62, a.summary ?? '', 15, p.muted);
 
     // Main Features 2x2 Panel
-    s += `<rect x="28" y="86" width="${W - 56}" height="100" rx="10" fill="${p.surface}" stroke="${p.border}"/>`;
-    s += label(44, 108, 'MAIN FEATURES', 13, p.accent, 'font-weight="700" letter-spacing="1.1"');
+    s += `<rect x="28" y="76" width="${W - 56}" height="88" rx="9" fill="${p.surface}" stroke="${p.border}"/>`;
+    s += label(42, 96, 'MAIN FEATURES', 12, p.accent, 'font-weight="700" letter-spacing="1"');
     (a.features ?? []).slice(0, 4).forEach((feat, fi) => {
       const col = fi % 2;
       const row = Math.floor(fi / 2);
-      const fx = col === 0 ? 44 : 458;
-      const fy = 136 + row * 30;
-      s += `<circle cx="${fx + 4}" cy="${fy - 5}" r="3" fill="${p.accent}" class="soft-breath" style="--d:${fi * 0.35}s"/>`;
-      s += label(fx + 16, fy, feat, 15.8, p.text);
+      const fx = col === 0 ? 42 : 458;
+      const fy = 122 + row * 26;
+      s += `<circle cx="${fx + 4}" cy="${fy - 5}" r="2.8" fill="${p.accent}" class="soft-breath" style="--d:${fi * 0.35}s"/>`;
+      s += label(fx + 15, fy, feat, 15, p.text);
     });
 
     // Bottom Feature Tags
     let px = 28;
     (a.tags ?? []).forEach((t, ti) => {
-      const pw = Math.ceil(t.length * 8.4 + 22);
+      const pw = Math.ceil(t.length * 8 + 20);
       if (px + pw > W - 28) return;
       s += `<g class="pill-wave" style="--d:${((i * 3 + ti) % 8) * 0.28}s">`;
-      s += `<rect x="${px}" y="200" width="${pw}" height="28" rx="7" fill="${p.surface}" stroke="${p.border}"/>`;
-      s += label(px + 11, 219, t, 13.5, p.accent, 'font-weight="700"');
+      s += `<rect x="${px}" y="175" width="${pw}" height="25" rx="6" fill="${p.surface}" stroke="${p.border}"/>`;
+      s += label(px + 10, 192, t, 13, p.accent, 'font-weight="700"');
       s += `</g>`;
       px += pw + 8;
     });
