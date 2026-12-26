@@ -1,0 +1,205 @@
+{
+  "username": "balsangram",
+  "name": "SANGRAM",
+  "fullName": "SANGRAM BAL",
+  "role": "Software Developer  |  Backend & Full-Stack",
+  "tagline": "2+ Yrs Exp · 4+ Production Apps · 100+ REST APIs · AWS & Azure",
+  "status": "AVAILABLE FOR BACKEND & FULL-STACK ROLES",
+  "location": "Bengaluru, India",
+  "email": "balsangram1@gmail.com",
+  "photo": "profile/photo.jpg",
+  "about": [
+    {
+      "hash": "k0d5a1b",
+      "branch": "HEAD -> main",
+      "message": "Software Engineer @ KODS Technologies Pvt. Ltd.",
+      "detail": "4+ production apps · Node.js, Go, FastAPI, React, PostgreSQL, MongoDB",
+      "date": "2+ Yrs"
+    },
+    {
+      "hash": "sec6r8c",
+      "branch": "feat/security",
+      "message": "100+ REST APIs, JWT Auth & 6-Role RBAC",
+      "detail": "Modular backend services · -40% code duplication",
+      "date": "Backend"
+    },
+    {
+      "hash": "p3rf0p5",
+      "branch": "perf/scale",
+      "message": "Redis Caching, WebSockets & DB Indexing",
+      "detail": "-30% API response · -35% query time · +25% AWS & Azure uptime",
+      "date": "Cloud"
+    },
+    {
+      "hash": "edu2023",
+      "branch": "init/edu",
+      "message": "B.Tech in Computer Science & Engineering",
+      "detail": "Sambalpur University Institute of Information Technology (SUIIT)",
+      "date": "2023"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "REST APIs Built",
+      "value": "100+",
+      "pct": 92,
+      "sub": "Modular services"
+    },
+    {
+      "label": "Code Duplication",
+      "value": "-40%",
+      "pct": 80,
+      "sub": "Reusable arch"
+    },
+    {
+      "label": "DB Query Time",
+      "value": "-35%",
+      "pct": 75,
+      "sub": "Query & indexing"
+    },
+    {
+      "label": "API Response",
+      "value": "-30%",
+      "pct": 70,
+      "sub": "Redis & WebSockets"
+    },
+    {
+      "label": "Cloud Uptime",
+      "value": "+25%",
+      "pct": 85,
+      "sub": "4+ AWS/Azure apps"
+    },
+    {
+      "label": "RBAC Security",
+      "value": "6 Roles",
+      "pct": 88,
+      "sub": "JWT & refresh auth"
+    }
+  ],
+  "stackCategories": [
+    {
+      "title": "LANGUAGES",
+      "items": ["Python", "Go", "TypeScript", "JavaScript", "HTML5", "CSS3"]
+    },
+    {
+      "title": "BACKEND & APIS",
+      "items": ["FastAPI", "Node.js", "Express", "Django", "Flask", "Gin", "GraphQL", "REST APIs"]
+    },
+    {
+      "title": "FRONTEND & MOBILE",
+      "items": ["React", "Next.js", "React Native", "Redux", "React Query", "Tailwind CSS", "Material UI"]
+    },
+    {
+      "title": "DATA, CLOUD & INTEGRATIONS",
+      "items": ["PostgreSQL", "MongoDB", "Redis", "Prisma", "MySQL", "AWS", "Azure", "Docker", "Nginx", "Linux", "GitHub Actions", "WebSockets", "Firebase"]
+    }
+  ],
+  "stack": [
+    "Python",
+    "Go",
+    "TypeScript",
+    "JavaScript",
+    "FastAPI",
+    "Node.js",
+    "Express",
+    "Django",
+    "React",
+    "Next.js",
+    "PostgreSQL",
+    "MongoDB",
+    "Redis",
+    "Docker",
+    "AWS",
+    "Azure"
+  ],
+  "projects": [
+    {
+      "name": "Art of Living – Ashram Mgmt",
+      "badge": "11K+ USERS",
+      "url": "https://sangram-flax.vercel.app/",
+      "description": "Multilingual tourism & visitor management platform with configurable dynamic forms, booking workflows, audio tours, REST APIs & FCM.",
+      "language": "Backend & Full-Stack",
+      "tags": ["REST APIs", "Dynamic Forms", "Firebase FCM", "Audio Tours"]
+    },
+    {
+      "name": "Meat Delivery & Mgmt System",
+      "badge": "RETAIL OPS",
+      "url": "https://sangram-flax.vercel.app/",
+      "description": "Fresh meat retail and delivery platform featuring multi-store inventory control, real-time order tracking & payment gateway integration.",
+      "language": "Full-Stack",
+      "tags": ["Inventory", "Order Tracking", "Payments", "Store Ops"]
+    },
+    {
+      "name": "Govt. Skating Sports System",
+      "badge": "AUTOMATION",
+      "url": "https://sangram-flax.vercel.app/",
+      "description": "Government sports management portal with configurable competition rules, automated result calculations, rankings & certificate generation.",
+      "language": "Backend Engine",
+      "tags": ["Rule Engine", "Auto Rankings", "Certificates", "APIs"]
+    },
+    {
+      "name": "Multi-Vendor Delivery Platform",
+      "badge": "MARKETPLACE",
+      "url": "https://sangram-flax.vercel.app/",
+      "description": "End-to-end marketplace supporting vendor onboarding, product catalogs, order placement, inventory sync, payments & delivery automation.",
+      "language": "MERN / Cloud",
+      "tags": ["Multi-Vendor", "Workflows", "Payments", "Inventory"]
+    }
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "handle": "@balsangram",
+      "url": "https://github.com/balsangram"
+    },
+    {
+      "label": "LinkedIn",
+      "handle": "in/sangram-bal",
+      "url": "https://linkedin.com/in/sangram-bal"
+    },
+    {
+      "label": "Portfolio",
+      "handle": "sangram-flax.vercel.app",
+      "url": "https://sangram-flax.vercel.app/"
+    },
+    {
+      "label": "Email",
+      "handle": "balsangram1@gmail.com",
+      "url": "mailto:balsangram1@gmail.com"
+    }
+  ],
+  "colors": {
+    "light": {
+      "card": "#F4FAF6",
+      "surface": "#E6F3EA",
+      "surfaceAlt": "#FFFFFF",
+      "border": "#C0DEC9",
+      "text": "#0E2417",
+      "muted": "#456851",
+      "accent": "#0F766E",
+      "squares": [
+        "#DCEEE1",
+        "#A3DCB1",
+        "#58BA74",
+        "#1E823F",
+        "#0E5A25"
+      ]
+    },
+    "dark": {
+      "card": "#09130D",
+      "surface": "#102117",
+      "surfaceAlt": "#0D1A12",
+      "border": "#1F3B29",
+      "text": "#E8F8EC",
+      "muted": "#8CB299",
+      "accent": "#38BDF8",
+      "squares": [
+        "#13251A",
+        "#1A4729",
+        "#22763A",
+        "#2DAD4F",
+        "#56E878"
+      ]
+    }
+  }
+}
