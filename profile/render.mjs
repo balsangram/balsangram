@@ -293,16 +293,16 @@ await card('education', W, 152, p => {
   return s;
 }, 'Education');
 
-// 7. CONTACT & LINKS (2x2 grid at 440px each so handles stay full ~16.5px!)
+// 7. CONTACT & LINKS (compact 4-across single row)
+const LINK_W = 214;
 for (let i = 0; i < 4; i++) {
   const a = c.links[i];
-  await card('link' + i, HALF_W, 92, p => {
+  await card('link' + i, LINK_W, 64, p => {
     let s = `<g class="fade-in" style="--d:${(0.03 + i * 0.03).toFixed(2)}s">`;
-    s += `<rect x="16" y="18" width="54" height="56" rx="11" fill="${p.accentSoft}" stroke="${p.border}"/>`;
-    s += icon(a.label, 30, 33, 26, p.accent);
-    s += label(84, 42, a.label, 19, p.text, 'font-weight="700"');
-    s += label(84, 67, a.handle, 16.5, p.muted);
-    s += label(HALF_W - 40, 52, '↗', 22, p.accent, 'class="arrow-glide" font-weight="700"');
+    s += `<rect x="12" y="14" width="36" height="36" rx="9" fill="${p.accentSoft}" stroke="${p.border}"/>`;
+    s += icon(a.label, 21, 23, 18, p.accent);
+    s += label(58, 38, a.label, 16, p.text, 'font-weight="700"');
+    s += label(LINK_W - 28, 38, '↗', 16, p.accent, 'class="arrow-glide" font-weight="700"');
     s += `</g>`;
     return s;
   }, a.label, a.url);
@@ -321,14 +321,13 @@ const rows = [
   ['project0', 'project1'],
   ['project2', 'project3'],
   ['education'],
-  ['link0', 'link1'],
-  ['link2', 'link3']
+  ['link0', 'link1', 'link2', 'link3']
 ];
 
 const byName = Object.fromEntries(cards.map(x => [x.name, x]));
 let md = '<div align="center">\n\n';
 for (const row of rows) {
-  const width = row.length === 2 ? '49%' : '100%';
+  const width = row.length === 4 ? '23%' : row.length === 2 ? '49%' : '100%';
   md += row.map(n => picture(byName[n], width)).join(' ') + '\n\n';
 }
 md += '</div>\n';
