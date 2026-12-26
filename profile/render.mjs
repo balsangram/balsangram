@@ -131,7 +131,8 @@ function sectionTitle(x, y, w, title, p) {
   return (
     label(x, y, title, 19, p.accent, 'font-weight="700" letter-spacing="1.2"') +
     `<line x1="${x}" y1="${y + 12}" x2="${w - x}" y2="${y + 12}" stroke="${p.border}" stroke-width="1"/>` +
-    `<line x1="${x}" y1="${y + 12}" x2="${x + 140}" y2="${y + 12}" stroke="${p.accent}" stroke-width="2.5" class="rule-draw"/>`
+    `<line x1="${x}" y1="${y + 12}" x2="${x + 140}" y2="${y + 12}" stroke="${p.accent}" stroke-width="2.5" class="rule-draw"/>` +
+    `<circle cx="${x + 3}" cy="${y + 12}" r="3" fill="${p.accent}" class="title-glint"/>`
   );
 }
 
@@ -158,20 +159,36 @@ async function getSubsetFont(chars) {
   return {data: f, fmt: subset ? 'woff2' : 'opentype'};
 }
 
-// Fast, classic, smooth CSS animations
+// Smooth, attractive, classic CSS animations
 const classicCss = p => `
   svg { fill: ${p.text}; }
   text { font-family: JetBrains, monospace; }
   .fade-in { animation: fadeSlide .35s cubic-bezier(.22,1,.36,1) both; animation-delay: var(--d, 0s); }
   .rule-draw { transform-box: fill-box; transform-origin: left center; animation: ruleGrow .42s cubic-bezier(.22,1,.36,1) both; animation-delay: var(--d, .03s); }
-  .soft-breath { animation: softBreath 4.5s ease-in-out infinite; animation-delay: var(--d, 0s); }
-  .arrow-glide { transform-box: fill-box; animation: arrowGlide 2.8s ease-in-out infinite; }
+  .soft-breath { animation: softBreath 4.2s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  .pulse-ring { transform-box: fill-box; transform-origin: center; animation: pulseRing 2.8s ease-out infinite; animation-delay: var(--d, 0s); }
+  .beam-wide { animation: beamWide 4.8s ease-in-out infinite; }
+  .beam-half { animation: beamHalf 4.2s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  .title-glint { animation: titleGlint 3.6s ease-in-out infinite; }
+  .rail-flow { animation: railFlow 4.6s ease-in-out infinite; }
+  .pill-wave { animation: pillWave 3.8s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  .icon-pop { transform-box: fill-box; transform-origin: center; animation: iconPop 3.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  .arrow-glide { transform-box: fill-box; animation: arrowGlide 2.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
   @keyframes fadeSlide { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes ruleGrow { from { transform: scaleX(0); opacity: .25; } to { transform: scaleX(1); opacity: 1; } }
   @keyframes softBreath { 0%,100% { opacity: .78; } 50% { opacity: 1; } }
-  @keyframes arrowGlide { 0%,100% { transform: translate(0,0); opacity: .8; } 50% { transform: translate(2.5px,-2.5px); opacity: 1; } }
+  @keyframes pulseRing { 0% { opacity: .75; transform: scale(1); } 75%,100% { opacity: 0; transform: scale(2.3); } }
+  @keyframes beamWide { 0%,100% { transform: translateX(0px); opacity: .35; } 50% { transform: translateX(710px); opacity: .95; } }
+  @keyframes beamHalf { 0%,100% { transform: translateX(0px); opacity: .35; } 50% { transform: translateX(300px); opacity: .95; } }
+  @keyframes titleGlint { 0%,100% { transform: translateX(0px); opacity: .4; } 50% { transform: translateX(134px); opacity: 1; } }
+  @keyframes railFlow { 0%,100% { transform: translateY(0px); opacity: .35; } 50% { transform: translateY(var(--span, 200px)); opacity: 1; } }
+  @keyframes pillWave { 0%,100% { transform: translateY(0px); opacity: .88; } 50% { transform: translateY(-2px); opacity: 1; } }
+  @keyframes iconPop { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+  @keyframes arrowGlide { 0%,100% { transform: translate(0,0); opacity: .75; } 50% { transform: translate(2.5px,-2.5px); opacity: 1; } }
   @media (prefers-reduced-motion: reduce) {
-    .fade-in,.rule-draw,.soft-breath,.arrow-glide { animation: none !important; opacity: 1 !important; transform: none !important; }
+    .fade-in,.rule-draw,.soft-breath,.pulse-ring,.beam-wide,.beam-half,.title-glint,.rail-flow,.pill-wave,.icon-pop,.arrow-glide {
+      animation: none !important; opacity: 1 !important; transform: none !important;
+    }
   }
 `;
 
@@ -212,7 +229,8 @@ const HALF_W = 440;
 const summaryLines = wrapLines(c.summary, 74, 7);
 const headerH = 216 + summaryLines.length * 28 + 22;
 await card('header', W, headerH, p => {
-  let s = `<rect x="1" y="1" width="${W - 2}" height="3.5" rx="2" fill="${p.accent}" class="rule-draw"/>`;
+  let s = `<rect x="20" y="1" width="${W - 40}" height="2.5" rx="1.5" fill="${p.border}"/>`;
+  s += `<rect x="20" y="1" width="150" height="3" rx="1.5" fill="${p.accent}" class="beam-wide"/>`;
 
   // Avatar / Classic Monogram
   s += `<rect x="28" y="28" width="96" height="96" rx="16" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="1.5" class="soft-breath"/>`;
@@ -242,7 +260,9 @@ await card('header', W, headerH, p => {
 
   // Summary (fast entrance, ~17.5px true size on GitHub)
   s += `<g class="fade-in" style="--d:.05s">`;
-  s += label(28, 180, 'SUMMARY', 18.5, p.accent, 'font-weight="700" letter-spacing="1.1"');
+  s += `<circle cx="34" cy="174" r="4.5" fill="${p.accent}" class="soft-breath"/>`;
+  s += `<circle cx="34" cy="174" r="4.5" fill="none" stroke="${p.accent}" stroke-width="1.5" class="pulse-ring"/>`;
+  s += label(48, 180, 'SUMMARY', 18.5, p.accent, 'font-weight="700" letter-spacing="1.1"');
   summaryLines.forEach((line, i) => {
     s += label(28, 214 + i * 28, line, 18, p.text);
   });
@@ -261,13 +281,15 @@ const expPositions = expBullets.map(lines => {
 const expH = expY + 12;
 
 await card('experience', W, expH, p => {
-  let s = sectionTitle(28, 42, W, 'PROFESSIONAL EXPERIENCE', p);
+  let s = sectionTitle(28, 42, W, 'EXPERIENCE', p);
   s += `<g class="fade-in" style="--d:.03s">`;
   s += label(28, 90, `${c.experience.title}  |  ${c.experience.company}`, 20.5, p.text, 'font-weight="700"');
   s += `</g>`;
 
   const lastY = expPositions[expPositions.length - 1].y;
+  const span = Math.max(40, lastY - 122);
   s += `<line x1="36" y1="122" x2="36" y2="${lastY + 4}" stroke="${p.border}" stroke-width="1.8"/>`;
+  s += `<circle cx="36" cy="122" r="3.5" fill="${p.accent}" class="rail-flow" style="--span:${span}px"/>`;
 
   expPositions.forEach(({y, lines}, i) => {
     s += `<g class="fade-in" style="--d:${(0.04 + i * 0.03).toFixed(2)}s">`;
@@ -348,10 +370,12 @@ await card('skills', W, skillsH, p => {
     s += `<rect x="28" y="${row.y}" width="${W - 56}" height="${row.rowH}" rx="9" fill="${p.surface}" stroke="${p.border}"/>`;
     s += `<rect x="38" y="${row.y + 10}" width="194" height="32" rx="7" fill="${p.accentSoft}"/>`;
     s += label(50, row.y + 32, row.category, 16.5, p.accent, 'font-weight="700"');
-    row.pills.forEach(pill => {
+    row.pills.forEach((pill, pi) => {
+      s += `<g class="pill-wave" style="--d:${((i * 4 + pi) % 10) * 0.25}s">`;
       s += `<rect x="${pill.x}" y="${row.y + pill.y}" width="${pill.w}" height="32" rx="7" fill="${p.card}" stroke="${p.border}"/>`;
       s += icon(pill.iconName, pill.x + 9, row.y + pill.y + 8, 16, p.accent);
       s += label(pill.x + 31, row.y + pill.y + 21, pill.label, 15, p.text);
+      s += `</g>`;
     });
     row.noteLines.forEach((line, li) => {
       s += label(skillStartX, row.y + row.noteStart + li * 22 + 10, line, 14, p.muted);
@@ -361,30 +385,64 @@ await card('skills', W, skillsH, p => {
   return s;
 }, 'Technical Skills');
 
-// 4. SELECTED PROJECTS HEADER
-await card('projects', W, 68, p => sectionTitle(28, 42, W, 'SELECTED PROJECTS', p), 'Selected Projects');
+// 4. PROJECTS HEADER
+await card('projects', W, 68, p => sectionTitle(28, 42, W, 'PROJECTS', p), 'Projects');
 
-// 5. PROJECT CARDS (2x2 grid at 440px each)
+// 5. PROJECT CARDS (structured summary + highlights + tags at 440px each)
 const projLayouts = c.projects.map(a => {
   const titleLines = wrapLines(a.name, 32, 2);
-  const descStart = titleLines.length > 1 ? 100 : 80;
-  const descLines = wrapLines(a.description, 35, 8);
-  const neededH = descStart + descLines.length * 25 + 18;
-  return {a, titleLines, descStart, descLines, neededH};
+  let curY = 42 + titleLines.length * 25 + 6;
+  const sumLines = wrapLines(a.summary ?? '', 39, 2);
+  const sumY = curY;
+  curY += sumLines.length * 22 + 12;
+
+  const bullets = (a.highlights ?? []).map(h => {
+    const lines = wrapLines(h, 35, 3);
+    const y = curY;
+    curY += lines.length * 23 + 8;
+    return {y, lines};
+  });
+
+  const pills = [];
+  let px = 22;
+  let py = curY + 4;
+  for (const t of (a.tags ?? [])) {
+    const pw = Math.ceil(t.length * 8.2 + 20);
+    if (px + pw > HALF_W - 22) {
+      px = 22;
+      py += 32;
+    }
+    pills.push({x: px, y: py, w: pw, label: t});
+    px += pw + 7;
+  }
+  const neededH = py + 26 + 18;
+  return {a, titleLines, sumLines, sumY, bullets, pills, neededH};
 });
-const projH = Math.max(245, ...projLayouts.map(p => p.neededH));
+const projH = Math.max(250, ...projLayouts.map(p => p.neededH));
 
 for (let i = 0; i < 4; i++) {
-  const {a, titleLines, descStart, descLines} = projLayouts[i];
+  const {a, titleLines, sumLines, sumY, bullets, pills} = projLayouts[i];
   await card('project' + i, HALF_W, projH, p => {
-    let s = `<rect x="22" y="1" width="${HALF_W - 44}" height="3" rx="1.5" fill="${p.accent}" class="rule-draw" style="--d:${(i * 0.04).toFixed(2)}s"/>`;
+    let s = `<rect x="22" y="1" width="${HALF_W - 44}" height="2.5" rx="1.5" fill="${p.border}"/>`;
+    s += `<rect x="22" y="1" width="96" height="3" rx="1.5" fill="${p.accent}" class="beam-half" style="--d:${(i * 0.6).toFixed(2)}s"/>`;
     s += `<g class="fade-in" style="--d:${(0.03 + i * 0.03).toFixed(2)}s">`;
     s += `<circle cx="28" cy="36" r="4.5" fill="${p.accent}" class="soft-breath" style="--d:${i * 0.6}s"/>`;
+    s += `<circle cx="28" cy="36" r="4.5" fill="none" stroke="${p.accent}" stroke-width="1.3" class="pulse-ring" style="--d:${i * 0.6}s"/>`;
     titleLines.forEach((tLine, ti) => {
       s += label(44, 42 + ti * 25, tLine, 18.5, p.accent, 'font-weight="700"');
     });
-    descLines.forEach((line, li) => {
-      s += label(22, descStart + li * 25, line, 17.2, p.text);
+    sumLines.forEach((sLine, si) => {
+      s += label(22, sumY + si * 22, sLine, 15.5, p.muted, 'font-weight="700"');
+    });
+    bullets.forEach(({y, lines}) => {
+      s += `<circle cx="27" cy="${y - 5}" r="3" fill="${p.accent}"/>`;
+      lines.forEach((line, li) => {
+        s += label(38, y + li * 23, line, 16.5, p.text);
+      });
+    });
+    pills.forEach(pill => {
+      s += `<rect x="${pill.x}" y="${pill.y}" width="${pill.w}" height="26" rx="6" fill="${p.surface}" stroke="${p.border}"/>`;
+      s += label(pill.x + 10, pill.y + 18, pill.label, 13.5, p.accent);
     });
     s += `</g>`;
     return s;
@@ -409,10 +467,12 @@ for (let i = 0; i < 4; i++) {
   const a = c.links[i];
   await card('link' + i, LINK_W, 64, p => {
     let s = `<g class="fade-in" style="--d:${(0.03 + i * 0.03).toFixed(2)}s">`;
+    s += `<g class="icon-pop" style="--d:${i * 0.4}s">`;
     s += `<rect x="12" y="14" width="36" height="36" rx="9" fill="${p.accentSoft}" stroke="${p.border}"/>`;
     s += icon(a.label, 21, 23, 18, p.accent);
+    s += `</g>`;
     s += label(58, 38, a.label, 16, p.text, 'font-weight="700"');
-    s += label(LINK_W - 28, 38, '↗', 16, p.accent, 'class="arrow-glide" font-weight="700"');
+    s += label(LINK_W - 28, 38, '↗', 16, p.accent, `class="arrow-glide" style="--d:${i * 0.35}s" font-weight="700"`);
     s += `</g>`;
     return s;
   }, a.label, a.url);
@@ -437,7 +497,7 @@ const rows = [
 const byName = Object.fromEntries(cards.map(x => [x.name, x]));
 let md = '<div align="center">\n\n';
 for (const row of rows) {
-  const width = row.length === 4 ? '23%' : row.length === 2 ? '49%' : '100%';
+  const width = row.length === 4 ? '24.4%' : row.length === 2 ? '49%' : '100%';
   md += row.map(n => picture(byName[n], width)).join(' ') + '\n\n';
 }
 md += '</div>\n';

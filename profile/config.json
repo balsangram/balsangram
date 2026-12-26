@@ -49,22 +49,42 @@
     {
       "name": "Art of Living – Ashram Management System",
       "url": "https://sangram-flax.vercel.app/",
-      "description": "Built a multilingual tourism and visitor management platform serving 11K+ users, including configurable dynamic forms, booking workflows, audio tours, REST APIs, and Firebase push notifications."
+      "summary": "Multilingual tourism & visitor platform (11K+ users)",
+      "highlights": [
+        "Configurable dynamic forms & booking workflows",
+        "Audio tours, REST APIs & Firebase push notifications"
+      ],
+      "tags": ["REST APIs", "Dynamic Forms", "Audio Tours", "Firebase"]
     },
     {
       "name": "Meat Delivery & Management System",
       "url": "https://sangram-flax.vercel.app/",
-      "description": "Implemented inventory and store management, order tracking, and payment gateway integration for a fresh meat retail and delivery platform."
+      "summary": "Fresh meat retail & delivery platform",
+      "highlights": [
+        "Inventory & multi-store management",
+        "Order tracking & payment gateway integration"
+      ],
+      "tags": ["Inventory", "Store Ops", "Order Tracking", "Payments"]
     },
     {
       "name": "Government Skating Sports Management System",
       "url": "https://sangram-flax.vercel.app/",
-      "description": "Implemented configurable sports rules, automated result calculations, rankings, and certificate generation."
+      "summary": "Sports competition & results portal",
+      "highlights": [
+        "Configurable sports rules & automated result calc",
+        "Automated rankings & certificate generation"
+      ],
+      "tags": ["Rules Engine", "Rankings", "Certificates"]
     },
     {
       "name": "Multi-Vendor Delivery Platform",
       "url": "https://sangram-flax.vercel.app/",
-      "description": "Built vendor management, product listings, order placement, inventory management, payment integration, and delivery workflow automation."
+      "summary": "Multi-vendor e-commerce & delivery automation",
+      "highlights": [
+        "Vendor management, product listings & inventory",
+        "Order placement, payments & delivery workflows"
+      ],
+      "tags": ["Multi-Vendor", "Catalog", "Payments", "Workflows"]
     }
   ],
   "education": {

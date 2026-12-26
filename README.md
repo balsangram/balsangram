@@ -6,7 +6,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/skills-dark.svg"><img src="profile/cards/skills-light.svg" width="100%" alt="Technical Skills"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Selected Projects"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Projects"></picture>
 
 <a href="https://sangram-flax.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project0-dark.svg"><img src="profile/cards/project0-light.svg" width="49%" alt="Art of Living – Ashram Management System"></picture></a> <a href="https://sangram-flax.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project1-dark.svg"><img src="profile/cards/project1-light.svg" width="49%" alt="Meat Delivery &amp; Management System"></picture></a>
 
@@ -14,6 +14,6 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/education-dark.svg"><img src="profile/cards/education-light.svg" width="100%" alt="Education"></picture>
 
-<a href="https://github.com/balsangram"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link0-dark.svg"><img src="profile/cards/link0-light.svg" width="23%" alt="GitHub"></picture></a> <a href="https://linkedin.com/in/sangram-bal"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link1-dark.svg"><img src="profile/cards/link1-light.svg" width="23%" alt="LinkedIn"></picture></a> <a href="https://sangram-flax.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link2-dark.svg"><img src="profile/cards/link2-light.svg" width="23%" alt="Portfolio"></picture></a> <a href="mailto:balsangram1@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link3-dark.svg"><img src="profile/cards/link3-light.svg" width="23%" alt="Email"></picture></a>
+<a href="https://github.com/balsangram"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link0-dark.svg"><img src="profile/cards/link0-light.svg" width="24.4%" alt="GitHub"></picture></a> <a href="https://linkedin.com/in/sangram-bal"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link1-dark.svg"><img src="profile/cards/link1-light.svg" width="24.4%" alt="LinkedIn"></picture></a> <a href="https://sangram-flax.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link2-dark.svg"><img src="profile/cards/link2-light.svg" width="24.4%" alt="Portfolio"></picture></a> <a href="mailto:balsangram1@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link3-dark.svg"><img src="profile/cards/link3-light.svg" width="24.4%" alt="Email"></picture></a>
 
 </div>
