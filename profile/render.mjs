@@ -38,7 +38,7 @@ const builtinIcons = {
 const fontCache = new Map();
 const cards = [];
 
-const label = (x, y, s, size = 16, color = '', extra = '') =>
+const label = (x, y, s, size = 20, color = '', extra = '') =>
   `<text x="${x}" y="${y}" font-size="${size}" ${color ? `fill="${color}"` : ''} ${extra}>${esc(s)}</text>`;
 
 function icon(name, x, y, size, color) {
@@ -50,7 +50,7 @@ function icon(name, x, y, size, color) {
     : '';
 }
 
-function wrapLines(text, maxChars, maxLines = 10) {
+function wrapLines(text, maxChars, maxLines = 12) {
   const words = String(text ?? '').split(/\s+/).filter(Boolean);
   const lines = [];
   let cur = '';
@@ -70,9 +70,9 @@ function wrapLines(text, maxChars, maxLines = 10) {
 
 function sectionTitle(x, y, w, title, p) {
   return (
-    label(x, y, title, 16, p.accent, 'font-weight="700" letter-spacing="1.4"') +
-    `<line x1="${x}" y1="${y + 12}" x2="${w - x}" y2="${y + 12}" stroke="${p.border}" stroke-width="1"/>` +
-    `<line x1="${x}" y1="${y + 12}" x2="${x + 140}" y2="${y + 12}" stroke="${p.accent}" stroke-width="2" class="rule-draw"/>`
+    label(x, y, title, 22, p.accent, 'font-weight="700" letter-spacing="1.4"') +
+    `<line x1="${x}" y1="${y + 14}" x2="${w - x}" y2="${y + 14}" stroke="${p.border}" stroke-width="1"/>` +
+    `<line x1="${x}" y1="${y + 14}" x2="${x + 170}" y2="${y + 14}" stroke="${p.accent}" stroke-width="2.5" class="rule-draw"/>`
   );
 }
 
@@ -109,7 +109,7 @@ const classicCss = p => `
   .arrow-glide { transform-box: fill-box; animation: arrowGlide 3.2s ease-in-out infinite; }
   @keyframes fadeSlide { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes ruleGrow { from { transform: scaleX(0); opacity: .2; } to { transform: scaleX(1); opacity: 1; } }
-  @keyframes softBreath { 0%,100% { opacity: .72; } 50% { opacity: 1; } }
+  @keyframes softBreath { 0%,100% { opacity: .74; } 50% { opacity: 1; } }
   @keyframes arrowGlide { 0%,100% { transform: translate(0,0); opacity: .75; } 50% { transform: translate(2.5px,-2.5px); opacity: 1; } }
   @media (prefers-reduced-motion: reduce) {
     .fade-in,.rule-draw,.soft-breath,.arrow-glide { animation: none !important; opacity: 1 !important; transform: none !important; }
@@ -145,134 +145,154 @@ async function card(name, w, h, fn, alt, href) {
 await rm('profile/cards', {recursive: true, force: true});
 await mkdir('profile/cards', {recursive: true});
 
-// 1. HEADER & PROFESSIONAL SUMMARY (1280 x 320)
-await card('header', 1280, 320, p => {
+// 1. HEADER & PROFESSIONAL SUMMARY (1280 x 420)
+const summaryLines = wrapLines(c.summary, 98, 6);
+const headerH = Math.max(390, 250 + summaryLines.length * 30 + 28);
+await card('header', 1280, headerH, p => {
   let s = `<rect x="1" y="1" width="1278" height="4" rx="2" fill="${p.accent}" class="rule-draw"/>`;
 
   // Avatar / Classic Monogram
-  s += `<rect x="36" y="34" width="112" height="112" rx="18" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="1.5" class="soft-breath"/>`;
+  s += `<rect x="36" y="34" width="120" height="120" rx="20" fill="${p.accentSoft}" stroke="${p.accent}" stroke-width="1.5" class="soft-breath"/>`;
   if (photo) {
     for (let y = 0; y < 24; y++) {
       for (let x = 0; x < 24; x++) {
         const i = (y * 24 + x) * photo.info.channels;
         const lum = (photo.data[i] * 0.299 + photo.data[i + 1] * 0.587 + photo.data[i + 2] * 0.114) / 255;
         const op = (0.2 + (1 - lum) * 0.8).toFixed(2);
-        s += `<rect x="${44 + x * 4}" y="${42 + y * 4}" width="3.4" height="3.4" rx="0.8" fill="${p.accent}" opacity="${op}"/>`;
+        s += `<rect x="${46 + x * 4.2}" y="${44 + y * 4.2}" width="3.5" height="3.5" rx="0.8" fill="${p.accent}" opacity="${op}"/>`;
       }
     }
   } else {
     const initials = c.name.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
-    s += label(63, 104, initials, 42, p.accent, 'font-weight="700"');
+    s += label(64, 109, initials, 46, p.accent, 'font-weight="700"');
   }
 
   // Name, Role & Contact
   s += `<g class="fade-in" style="--d:.05s">`;
-  s += label(174, 72, c.name, 34, p.text, 'font-weight="700" letter-spacing="1.5"');
-  s += label(174, 108, c.role, 18, p.accent, 'font-weight="700"');
-  s += label(174, 138, `${c.phone}  ·  ${c.email}  ·  ${c.location}`, 14, p.muted);
+  s += label(182, 76, c.name, 42, p.text, 'font-weight="700" letter-spacing="1.5"');
+  s += label(182, 116, c.role, 24, p.accent, 'font-weight="700"');
+  s += label(182, 150, `${c.phone}  ·  ${c.email}  ·  ${c.location}`, 19, p.muted);
   s += `</g>`;
 
   // Divider
-  s += `<line x1="36" y1="170" x2="1244" y2="170" stroke="${p.border}" stroke-width="1" class="rule-draw" style="--d:.18s"/>`;
+  s += `<line x1="36" y1="184" x2="1244" y2="184" stroke="${p.border}" stroke-width="1" class="rule-draw" style="--d:.18s"/>`;
 
   // Professional Summary
   s += `<g class="fade-in" style="--d:.2s">`;
-  s += label(36, 200, 'PROFESSIONAL SUMMARY', 13.5, p.accent, 'font-weight="700" letter-spacing="1.2"');
-  const lines = wrapLines(c.summary, 128, 4);
-  lines.forEach((line, i) => {
-    s += label(36, 230 + i * 24, line, 14.5, p.text);
+  s += label(36, 218, 'PROFESSIONAL SUMMARY', 18, p.accent, 'font-weight="700" letter-spacing="1.2"');
+  summaryLines.forEach((line, i) => {
+    s += label(36, 254 + i * 30, line, 19.5, p.text);
   });
   s += `</g>`;
   return s;
 }, `${c.name} — ${c.role}`);
 
-// 2. PROFESSIONAL EXPERIENCE (1280 x 420)
-await card('experience', 1280, 420, p => {
-  let s = sectionTitle(36, 44, 1280, 'PROFESSIONAL EXPERIENCE', p);
+// 2. PROFESSIONAL EXPERIENCE (dynamic height for comfortable larger font)
+const expBullets = c.experience.bullets.map(b => wrapLines(b, 94, 3));
+let expY = 148;
+const expPositions = expBullets.map(lines => {
+  const y = expY;
+  expY += lines.length * 28 + 18;
+  return {y, lines};
+});
+const expH = expY + 14;
+
+await card('experience', 1280, expH, p => {
+  let s = sectionTitle(36, 48, 1280, 'PROFESSIONAL EXPERIENCE', p);
   s += `<g class="fade-in" style="--d:.08s">`;
-  s += label(36, 90, `${c.experience.title}  |  ${c.experience.company}`, 19, p.text, 'font-weight="700"');
+  s += label(36, 102, `${c.experience.title}  |  ${c.experience.company}`, 24, p.text, 'font-weight="700"');
   s += `</g>`;
 
-  // Smooth vertical guide line
-  s += `<line x1="46" y1="118" x2="46" y2="388" stroke="${p.border}" stroke-width="1.5"/>`;
+  const lastY = expPositions[expPositions.length - 1].y;
+  s += `<line x1="46" y1="138" x2="46" y2="${lastY + 6}" stroke="${p.border}" stroke-width="2"/>`;
 
-  let curY = 126;
-  c.experience.bullets.forEach((b, i) => {
-    const lines = wrapLines(b, 126, 2);
+  expPositions.forEach(({y, lines}, i) => {
     s += `<g class="fade-in" style="--d:${(0.14 + i * 0.08).toFixed(2)}s">`;
-    s += `<circle cx="46" cy="${curY - 5}" r="4" fill="${p.accent}" class="soft-breath" style="--d:${i * 0.6}s"/>`;
+    s += `<circle cx="46" cy="${y - 6}" r="5" fill="${p.accent}" class="soft-breath" style="--d:${i * 0.6}s"/>`;
     lines.forEach((line, li) => {
-      s += label(66, curY + li * 21, line, 14, p.text);
+      s += label(68, y + li * 28, line, 19.5, p.text);
     });
     s += `</g>`;
-    curY += lines.length === 1 ? 34 : 52;
   });
 
   return s;
 }, 'Professional Experience');
 
-// 3. SKILLS (1280 x 395)
-await card('skills', 1280, 395, p => {
-  let s = sectionTitle(36, 44, 1280, 'SKILLS', p);
-  let curY = 76;
-  c.skills.forEach((row, i) => {
-    const lines = wrapLines(row.items, 110, 2);
-    const rowH = lines.length > 1 ? 56 : 40;
+// 3. SKILLS (dynamic height for 19px font)
+const skillRows = c.skills.map(row => ({
+  category: row.category,
+  lines: wrapLines(row.items, 78, 3)
+}));
+let skillY = 84;
+const skillPositions = skillRows.map(r => {
+  const rowH = r.lines.length * 28 + 26;
+  const y = skillY;
+  skillY += rowH + 12;
+  return {...r, y, rowH};
+});
+const skillsH = skillY + 18;
+
+await card('skills', 1280, skillsH, p => {
+  let s = sectionTitle(36, 48, 1280, 'SKILLS', p);
+  skillPositions.forEach((row, i) => {
     s += `<g class="fade-in" style="--d:${(0.08 + i * 0.07).toFixed(2)}s">`;
-    s += `<rect x="36" y="${curY}" width="1208" height="${rowH}" rx="9" fill="${p.surface}" stroke="${p.border}"/>`;
-    s += `<rect x="48" y="${curY + 8}" width="184" height="24" rx="6" fill="${p.accentSoft}"/>`;
-    s += label(58, curY + 25, row.category, 13, p.accent, 'font-weight="700"');
-    lines.forEach((line, li) => {
-      s += label(252, curY + 25 + li * 20, line, 14, p.text);
+    s += `<rect x="36" y="${row.y}" width="1208" height="${row.rowH}" rx="10" fill="${p.surface}" stroke="${p.border}"/>`;
+    s += `<rect x="48" y="${row.y + 10}" width="218" height="34" rx="8" fill="${p.accentSoft}"/>`;
+    s += label(60, row.y + 33, row.category, 17.5, p.accent, 'font-weight="700"');
+    row.lines.forEach((line, li) => {
+      s += label(284, row.y + 34 + li * 28, line, 19, p.text);
     });
     s += `</g>`;
-    curY += rowH + 10;
   });
   return s;
 }, 'Technical Skills');
 
-// 4. SELECTED PROJECTS HEADER (1280 x 70)
-await card('projects', 1280, 70, p => sectionTitle(36, 42, 1280, 'SELECTED PROJECTS', p), 'Selected Projects');
+// 4. SELECTED PROJECTS HEADER (1280 x 76)
+await card('projects', 1280, 76, p => sectionTitle(36, 46, 1280, 'SELECTED PROJECTS', p), 'Selected Projects');
 
-// 5. PROJECT CARDS (630 x 210 x 4)
+// 5. PROJECT CARDS (630 x 285 x 4)
 for (let i = 0; i < 4; i++) {
   const a = c.projects[i];
-  await card('project' + i, 630, 210, p => {
+  await card('project' + i, 630, 285, p => {
     let s = `<rect x="28" y="1" width="574" height="3" rx="1.5" fill="${p.accent}" class="rule-draw" style="--d:${(i * 0.1).toFixed(2)}s"/>`;
     s += `<g class="fade-in" style="--d:${(0.08 + i * 0.08).toFixed(2)}s">`;
-    s += `<circle cx="34" cy="40" r="4" fill="${p.accent}" class="soft-breath" style="--d:${i * 0.7}s"/>`;
-    s += label(50, 46, a.name, 17, p.accent, 'font-weight="700"');
-    const lines = wrapLines(a.description, 65, 5);
+    const titleLines = wrapLines(a.name, 42, 2);
+    s += `<circle cx="34" cy="40" r="5" fill="${p.accent}" class="soft-breath" style="--d:${i * 0.7}s"/>`;
+    titleLines.forEach((tLine, ti) => {
+      s += label(52, 47 + ti * 27, tLine, 21, p.accent, 'font-weight="700"');
+    });
+    const descStart = titleLines.length > 1 ? 114 : 96;
+    const lines = wrapLines(a.description, 48, 6);
     lines.forEach((line, li) => {
-      s += label(28, 84 + li * 23, line, 14, p.text);
+      s += label(28, descStart + li * 27, line, 18.5, p.text);
     });
     s += `</g>`;
     return s;
   }, a.name, a.url);
 }
 
-// 6. EDUCATION CARD (1280 x 130)
-await card('education', 1280, 130, p => {
-  let s = sectionTitle(36, 42, 1280, 'EDUCATION', p);
+// 6. EDUCATION CARD (1280 x 162)
+await card('education', 1280, 162, p => {
+  let s = sectionTitle(36, 46, 1280, 'EDUCATION', p);
   s += `<g class="fade-in" style="--d:.12s">`;
-  s += label(36, 84, c.education.degree, 17, p.text, 'font-weight="700"');
-  s += label(36, 108, c.education.institution, 14, p.muted);
-  s += `<rect x="1160" y="68" width="84" height="30" rx="8" fill="${p.accentSoft}" stroke="${p.border}"/>`;
-  s += label(1183, 88, c.education.year, 14, p.accent, 'font-weight="700"');
+  s += label(36, 98, c.education.degree, 22, p.text, 'font-weight="700"');
+  s += label(36, 132, c.education.institution, 19, p.muted);
+  s += `<rect x="1144" y="76" width="100" height="38" rx="9" fill="${p.accentSoft}" stroke="${p.border}"/>`;
+  s += label(1168, 102, c.education.year, 19, p.accent, 'font-weight="700"');
   s += `</g>`;
   return s;
 }, 'Education');
 
-// 7. CONTACT & LINKS (300 x 82 x 4)
+// 7. CONTACT & LINKS (300 x 96 x 4)
 for (let i = 0; i < 4; i++) {
   const a = c.links[i];
-  await card('link' + i, 300, 82, p => {
+  await card('link' + i, 300, 96, p => {
     let s = `<g class="fade-in" style="--d:${(0.06 + i * 0.06).toFixed(2)}s">`;
-    s += `<rect x="14" y="15" width="52" height="52" rx="11" fill="${p.accentSoft}" stroke="${p.border}"/>`;
-    s += icon(a.label, 27, 28, 26, p.accent);
-    s += label(78, 39, a.label, 17, p.text, 'font-weight="700"');
-    s += label(78, 60, a.handle.slice(0, 22), 12.5, p.muted);
-    s += label(268, 47, '↗', 18, p.accent, 'class="arrow-glide" font-weight="700"');
+    s += `<rect x="12" y="20" width="52" height="56" rx="11" fill="${p.accentSoft}" stroke="${p.border}"/>`;
+    s += icon(a.label, 25, 35, 26, p.accent);
+    s += label(74, 44, a.label, 21, p.text, 'font-weight="700"');
+    s += label(74, 70, a.handle.slice(0, 22), 14.5, p.muted);
+    s += label(268, 55, '↗', 22, p.accent, 'class="arrow-glide" font-weight="700"');
     s += `</g>`;
     return s;
   }, a.label, a.url);
