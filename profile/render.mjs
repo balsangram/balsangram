@@ -282,13 +282,13 @@ for (let i = 0; i < 4; i++) {
 }
 
 // 6. EDUCATION CARD
-await card('education', W, 152, p => {
-  let s = sectionTitle(28, 42, W, 'EDUCATION', p);
+await card('education', W, 126, p => {
+  let s = sectionTitle(28, 36, W, 'EDUCATION', p);
   s += `<g class="fade-in" style="--d:.04s">`;
-  s += label(28, 92, c.education.degree, 18.2, p.text, 'font-weight="700"');
-  s += label(28, 124, c.education.institution, 17, p.muted);
-  s += `<rect x="${W - 114}" y="70" width="86" height="36" rx="8" fill="${p.accentSoft}" stroke="${p.border}"/>`;
-  s += label(W - 94, 94, c.education.year, 18, p.accent, 'font-weight="700"');
+  s += label(28, 80, c.education.degree, 16.5, p.text, 'font-weight="700"');
+  s += label(28, 106, c.education.institution, 15.5, p.muted);
+  s += `<rect x="${W - 104}" y="62" width="76" height="30" rx="7" fill="${p.accentSoft}" stroke="${p.border}"/>`;
+  s += label(W - 86, 83, c.education.year, 16, p.accent, 'font-weight="700"');
   s += `</g>`;
   return s;
 }, 'Education');
