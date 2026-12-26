@@ -1,15 +1,6 @@
 name: Profile cards
 on:
-  schedule:
-    - cron: '17 2 * * *'
   workflow_dispatch:
-  push:
-    paths:
-      - 'profile/**'
-      - '!profile/cards/**'
-      - '!profile/data/**'
-      - 'package.json'
-      - 'package-lock.json'
 permissions:
   contents: write
 concurrency:
@@ -30,9 +21,6 @@ jobs:
           else
             npm install --no-package-lock --no-audit --no-fund
           fi
-      - run: npm run fetch
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: npm run render && npm run check
       - name: Commit changed output
         run: |
